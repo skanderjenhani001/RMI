@@ -1,0 +1,46 @@
+==========================================
+DISTRIBUTED PRODUCTION CHAIN - RUN GUIDE
+==========================================
+
+PREREQUISITES:
+- Open your terminal (PowerShell or CMD)
+- Navigate to the project root:
+  cd c:\work\java\projRmi
+
+STEP 1: CLEAN AND COMPILE
+-------------------------
+Run these commands to clean previous builds and compile all code:
+
+  if exist build rmdir /s /q build
+  mkdir build
+  
+  javac -d build server\src\interfaces\*.java server\src\model\*.java server\src\impl\*.java server\src\main\*.java
+  javac -cp build -d build client\src\interfaces\*.java client\src\impl\*.java client\src\main\*.java
+
+STEP 2: RUN THE SERVER
+----------------------
+Open a NEW terminal window, navigate to the folder, and run:
+
+  cd c:\work\java\projRmi
+  java -cp build main.ServerMain
+
+(Wait until you see "Server is ready and running.")
+
+STEP 3: RUN THE CLIENTS
+-----------------------
+Open ANOTHER terminal window, navigate to the folder, and run:
+
+  cd c:\work\java\projRmi
+  java -cp build main.ClientMain
+
+TESTING INTERACTION:
+--------------------
+1. Watch the Server terminal. You should see:
+   - "Machine [ID] registered"
+   - "[Station] Received part..."
+   
+2. Watch the Client terminal. You should see:
+   - "Producing part..."
+   - "Delivered part..."
+
+3. The simulation runs automatically. You can stop it with Ctrl+C in the terminals.
